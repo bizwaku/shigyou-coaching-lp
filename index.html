@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>士業のためのエグゼクティブコーチング | BizWaku</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@300;400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lime:#B0CC3B;
+  --lime-soft:#c8dc6a;
+  --lime-deep:#8fa82e;
+  --lime-tint:#f4f8e2;
+  --lime-tint-2:#e8eecc;
+  --ink:#2a2e26;
+  --ink-soft:#4a4e44;
+  --ink-mute:#6f7068;
+  --paper:#fbfaf6;
+  --paper-warm:#f5f2e8;
+  --line:#d8d4c4;
+  --line-soft:#e8e4d4;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans JP", sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  font-weight:400;
+  line-height:1.9;
+  font-feature-settings:"palt";
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  letter-spacing:0.02em;
+}
+
+.container{max-width:1180px;margin:0 auto;padding:0 32px}
+.narrow{max-width:740px;margin:0 auto;padding:0 32px}
+
+/* ──────── ナビ ──────── */
+.nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:100;
+  padding:20px 32px;
+  background:rgba(251,250,246,0.92);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid rgba(176,204,59,0.2);
+}
+.nav-brand{
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  font-size:15px;
+  letter-spacing:0.15em;
+  color:var(--ink);
+}
+.nav-brand-mark{
+  display:inline-block;
+  width:8px;height:8px;
+  background:var(--lime);
+  border-radius:50%;
+  margin-right:10px;
+  vertical-align:middle;
+}
+.nav-cta{
+  font-size:12px;
+  letter-spacing:0.1em;
+  color:var(--ink);
+  background:var(--lime);
+  padding:10px 20px;
+  border-radius:999px;
+  text-decoration:none;
+  font-weight:500;
+  transition:background 0.3s;
+}
+.nav-cta:hover{background:var(--lime-deep);color:var(--paper)}
+
+/* ──────── ファーストビュー ──────── */
+.hero{
+  padding:160px 32px 100px;
+  background:var(--ink);
+  color:var(--paper);
+  position:relative;
+  overflow:hidden;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  top:-200px;
+  right:-200px;
+  width:500px;
+  height:500px;
+  background:radial-gradient(circle, rgba(176,204,59,0.15) 0%, transparent 70%);
+  z-index:0;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  bottom:-100px;
+  left:-100px;
+  width:400px;
+  height:400px;
+  background:radial-gradient(circle, rgba(176,204,59,0.1) 0%, transparent 70%);
+  z-index:0;
+}
+
+.hero-inner{
+  position:relative;
+  z-index:1;
+  max-width:900px;
+  margin:0 auto;
+  text-align:center;
+}
+
+.hero-eyebrow{
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  font-size:14px;
+  letter-spacing:0.3em;
+  color:var(--lime);
+  margin-bottom:40px;
+  opacity:0;
+  animation:fadeUp 1s 0.2s forwards;
+}
+.hero-eyebrow::before,
+.hero-eyebrow::after{
+  content:"—";
+  margin:0 12px;
+  opacity:0.6;
+}
+
+.hero-pretext{
+  font-family:"Noto Serif JP", serif;
+  font-size:clamp(15px, 1.7vw, 19px);
+  line-height:2.2;
+  color:rgba(251,250,246,0.85);
+  margin-bottom:40px;
+  font-weight:400;
+  opacity:0;
+  animation:fadeUp 1s 0.5s forwards;
+}
+
+.hero-headline{
+  font-family:"Noto Serif JP", serif;
+  font-size:clamp(38px, 7vw, 84px);
+  font-weight:700;
+  line-height:1.3;
+  color:var(--paper);
+  margin-bottom:48px;
+  letter-spacing:0.01em;
+  opacity:0;
+  animation:fadeUp 1.2s 0.7s forwards;
+}
+.hero-headline .lime{
+  color:var(--lime);
+  position:relative;
+}
+
+.hero-divider{
+  width:64px;
+  height:2px;
+  background:var(--lime);
+  margin:48px auto;
+  opacity:0;
+  animation:expandLine 1s 1.2s forwards;
+}
+@keyframes expandLine{
+  from{width:0;opacity:0}
+  to{width:64px;opacity:1}
+}
+
+.hero-program{
+  font-family:"Noto Serif JP", serif;
+  font-size:clamp(18px, 2.2vw, 24px);
+  font-weight:500;
+  color:var(--paper);
+  line-height:1.6;
+  margin-bottom:16px;
+  opacity:0;
+  animation:fadeUp 1s 1.4s forwards;
+}
+.hero-program-en{
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  font-size:14px;
+  letter-spacing:0.2em;
+  color:var(--lime-soft);
+  margin-bottom:56px;
+  opacity:0;
+  animation:fadeUp 1s 1.6s forwards;
+}
+
+.hero-cta-group{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  gap:16px;
+  opacity:0;
+  animation:fadeUp 1s 1.8s forwards;
+}
+.hero-cta{
+  display:inline-block;
+  background:var(--lime);
+  color:var(--ink);
+  font-family:"Noto Sans JP", sans-serif;
+  font-size:15px;
+  font-weight:600;
+  padding:22px 64px;
+  text-decoration:none;
+  letter-spacing:0.15em;
+  border-radius:999px;
+  transition:all 0.3s;
+}
+.hero-cta:hover{
+  background:var(--lime-soft);
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(176,204,59,0.3);
+}
+.hero-cta-sub{
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  font-size:13px;
+  letter-spacing:0.15em;
+  color:var(--lime-soft);
+}
+.hero-cta-sub a{
+  color:var(--lime);
+  text-decoration:underline;
+  text-underline-offset:4px;
+  text-decoration-thickness:1px;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ──────── 共通セクション ──────── */
+section{padding:120px 0;position:relative}
+
+.section-eyebrow{
+  font-family:"Noto Sans JP", sans-serif;
+  font-size:clamp(15px, 1.7vw, 18px);
+  font-weight:700;
+  letter-spacing:0.05em;
+  color:var(--ink);
+  margin-bottom:28px;
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  font-style:normal;
+  text-transform:none;
+  padding:12px 24px;
+  background:var(--lime);
+  border-radius:8px;
+  line-height:1.5;
+}
+.section-eyebrow::before{
+  content:attr(data-num);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:32px;
+  height:32px;
+  padding:0 10px;
+  background:var(--ink);
+  color:var(--lime);
+  border-radius:6px;
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:0.05em;
+}
+
+h2{
+  font-family:"Noto Serif JP", serif;
+  font-size:clamp(30px, 5vw, 52px);
+  font-weight:700;
+  line-height:1.45;
+  margin-bottom:48px;
+  color:var(--ink);
+  letter-spacing:0.01em;
+  position:relative;
+  padding-bottom:24px;
+}
+h2::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:56px;
+  height:3px;
+  background:var(--lime);
+}
+h2 .lime{color:var(--lime-deep)}
+h2 .underline{
+  position:relative;
+  display:inline-block;
+}
+h2 .underline::after{
+  content:"";
+  position:absolute;
+  bottom:2px;
+  left:-2px;right:-2px;
+  height:12px;
+  background:var(--lime);
+  opacity:0.35;
+  z-index:-1;
+}
+
+p{
+  font-size:16px;
+  line-height:2.1;
+  color:var(--ink-soft);
+  margin-bottom:1.6em;
+}
+
+/* ──────── 呼びかけ ======== */
+.calling{background:var(--paper)}
+
+.calling-quote{
+  font-family:"Noto Serif JP", serif;
+  font-size:clamp(20px, 2.8vw, 30px);
+  line-height:1.9;
+  color:var(--ink);
+  font-weight:500;
+  margin:56px 0;
+  padding:32px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  text-align:center;
+}
+.calling-quote .lime{color:var(--lime-deep);font-weight:600}
+
+.calling-list{
+  list-style:none;
+  margin:48px 0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+.calling-list li{
+  padding:24px;
+  background:var(--paper-warm);
+  border-radius:4px;
+  font-size:15px;
+  line-height:1.8;
+  color:var(--ink-soft);
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+}
+.calling-list li::before{
+  content:"";
+  width:6px;
+  height:6px;
+  background:var(--lime);
+  border-radius:50%;
+  margin-top:11px;
+  flex-shrink:0;
+}
+
+/* ──────── 一人で抱えている ======== */
+.alone{
+  background:var(--ink);
+  color:var(--paper);
+}
+.alone h2{color:var(--paper)}
+.alone h2::after{background:var(--lime)}
+.alone p{color:rgba(251,250,246,0.85)}
+.alone .section-eyebrow{
+  color:var(--ink);
+  background:var(--lime);
+}
+.alone .section-eyebrow::before{background:var(--ink)}
+
+.alone-quote{
+  font-family:"Noto Serif JP", serif;
+  font-size:clamp(22px, 3.2vw, 34px);
+  line-height:1.7;
+  color:var(--paper);
+  font-weight:500;
+  margin:48px 0;
+  font-style:italic;
+  padding-left:28px;
+  border-left:3px solid var(--lime);
+}
+
+.alone-stack{margin:56px 0}
+.alone-stack p{
+  font-family:"Noto Serif JP", serif;
+  font-size:clamp(17px, 2vw, 22px);
+  line-height:1.85;
+  color:rgba(251,250,246,0.92);
+  margin-bottom:0.4em;
+  font-weight:500;
+}
+.alone-stack p.indent{padding-left:32px}
+.alone-stack p.indent-2{padding-left:64px}
+.alone-stack p.conclude{
+  margin-top:32px;
+  color:var(--lime);
+  padding-left:0;
+  font-weight:600;
+}
+
+/* ──────── BeforeAfter ──────── */
+.transformation{
+  background:var(--paper);
+  position:relative;
+  overflow:hidden;
+}
+.transformation::before{
+  content:"";
+  position:absolute;
+  top:-100px;
+  right:-100px;
+  width:400px;
+  height:400px;
+  background:var(--lime-tint);
+  border-radius:50%;
+  opacity:0.5;
+  z-index:0;
+}
+.transformation .container{position:relative;z-index:1}
+
+.transformation-intro{
+  text-align:center;
+  margin-bottom:64px;
+}
+
+.transform-grid{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:0;
+  align-items:stretch;
+  margin:48px 0;
+}
+.transform-col{
+  padding:48px 40px;
+  border-radius:8px;
+}
+.transform-col.before{
+  background:var(--paper-warm);
+  border:1px solid var(--line);
+}
+.transform-col.after{
+  background:var(--lime-tint);
+  border:1px solid var(--lime);
+}
+.transform-arrow{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 24px;
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  color:var(--lime-deep);
+  font-size:32px;
+}
+.transform-label{
+  font-family:"Noto Sans JP", sans-serif;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  margin-bottom:24px;
+  text-align:center;
+  display:inline-block;
+  padding:8px 20px;
+  border-radius:999px;
+}
+.transform-col.before .transform-label{
+  color:var(--paper);
+  background:var(--ink-mute);
+}
+.transform-col.after .transform-label{
+  color:var(--ink);
+  background:var(--lime);
+}
+.transform-col .transform-label-wrap{
+  text-align:center;
+  margin-bottom:28px;
+}
+
+.transform-title{
+  font-family:"Noto Serif JP", serif;
+  font-size:clamp(20px, 2.3vw, 26px);
+  font-weight:600;
+  text-align:center;
+  margin-bottom:32px;
+  line-height:1.6;
+}
+.transform-col.before .transform-title{color:var(--ink-mute)}
+.transform-col.after .transform-title{color:var(--ink)}
+
+.transform-list{list-style:none}
+.transform-list li{
+  padding:14px 0;
+  font-size:14px;
+  line-height:1.8;
+  border-bottom:1px dashed var(--line);
+  position:relative;
+  padding-left:24px;
+}
+.transform-list li:last-child{border-bottom:none}
+.transform-list li::before{
+  position:absolute;
+  left:0;top:18px;
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  font-size:14px;
+}
+.transform-col.before .transform-list li{color:var(--ink-mute)}
+.transform-col.before .transform-list li::before{
+  content:"×";
+  color:var(--ink-mute);
+  opacity:0.5;
+}
+.transform-col.after .transform-list li{color:var(--ink);font-weight:500}
+.transform-col.after .transform-list li::before{
+  content:"○";
+  color:var(--lime-deep);
+}
+
+/* ──────── 3 Steps ──────── */
+.journey{
+  background:var(--paper-warm);
+  position:relative;
+}
+
+.journey-intro{
+  text-align:center;
+  margin-bottom:64px;
+}
+
+.journey-flow{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+  margin:64px 0;
+  position:relative;
+}
+.journey-flow::before{
+  content:"";
+  position:absolute;
+  left:48px;
+  top:60px;
+  bottom:60px;
+  width:2px;
+  background:linear-gradient(180deg, var(--lime) 0%, var(--lime-soft) 50%, var(--lime) 100%);
+  opacity:0.4;
+  z-index:0;
+}
+
+.step{
+  display:grid;
+  grid-template-columns:96px 1fr;
+  gap:32px;
+  align-items:start;
+  position:relative;
+  z-index:1;
+}
+
+.step-marker{
+  width:96px;
+  height:96px;
+  border-radius:50%;
+  background:var(--paper);
+  border:2px solid var(--lime);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  line-height:1;
+  position:relative;
+}
+.step-marker .label{
+  font-size:10px;
+  letter-spacing:0.25em;
+  color:var(--lime-deep);
+  margin-bottom:4px;
+  text-transform:uppercase;
+}
+.step-marker .num{
+  font-size:36px;
+  color:var(--ink);
+  font-weight:500;
+}
+
+.step.featured .step-marker{
+  background:var(--lime);
+  border-color:var(--lime);
+}
+.step.featured .step-marker .num{color:var(--ink)}
+.step.featured .step-marker .label{color:var(--ink)}
+
+.step-content{
+  padding:24px 32px;
+  background:var(--paper);
+  border-radius:8px;
+  border:1px solid var(--line);
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.step.featured .step-content{
+  border-color:var(--lime);
+  box-shadow:0 4px 20px rgba(176,204,59,0.15);
+}
+.step-content:hover{
+  transform:translateY(-2px);
+}
+
+.step-subtitle{
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  font-size:13px;
+  color:var(--lime-deep);
+  letter-spacing:0.15em;
+  margin-bottom:8px;
+  text-transform:uppercase;
+}
+.step-title{
+  font-family:"Noto Serif JP", serif;
+  font-size:clamp(20px, 2.4vw, 26px);
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:16px;
+  line-height:1.5;
+}
+.step-desc{
+  font-size:14px;
+  line-height:1.9;
+  color:var(--ink-soft);
+  margin-bottom:20px;
+}
+.step-cta{
+  display:inline-block;
+  font-family:"Noto Sans JP", sans-serif;
+  font-size:13px;
+  font-weight:500;
+  color:var(--ink);
+  background:transparent;
+  border:1px solid var(--lime-deep);
+  padding:10px 24px;
+  text-decoration:none;
+  letter-spacing:0.1em;
+  border-radius:999px;
+  transition:all 0.3s;
+}
+.step-cta:hover{
+  background:var(--lime);
+  border-color:var(--lime);
+}
+.step-cta.primary{
+  background:var(--lime);
+  border-color:var(--lime);
+  font-weight:600;
+}
+.step-cta.primary:hover{
+  background:var(--lime-deep);
+  color:var(--paper);
+}
+.step-cta::after{content:" →"}
+
+/* ──────── PCM受講者向け ──────── */
+.for-pcm-graduates{
+  background:var(--lime-tint);
+}
+
+.pcm-caution{
+  margin:56px 0;
+  padding:40px 44px;
+  background:var(--paper);
+  border-left:3px solid var(--lime-deep);
+  border-radius:0 8px 8px 0;
+  position:relative;
+}
+.pcm-caution-label{
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  font-size:12px;
+  letter-spacing:0.25em;
+  color:var(--lime-deep);
+  margin-bottom:16px;
+  text-transform:uppercase;
+}
+.pcm-caution-headline{
+  font-family:"Noto Serif JP", serif;
+  font-size:clamp(20px, 2.6vw, 28px);
+  font-weight:600;
+  color:var(--ink);
+  line-height:1.65;
+  margin-bottom:24px;
+}
+.pcm-caution-headline .lime{color:var(--lime-deep)}
+.pcm-caution p{
+  font-size:15px;
+  line-height:2;
+  color:var(--ink-soft);
+  margin-bottom:1.4em;
+}
+.pcm-caution p:last-child{margin-bottom:0}
+
+.pcm-shift{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:0;
+  align-items:center;
+  margin:56px 0;
+}
+.pcm-shift-side{
+  text-align:center;
+  padding:32px 24px;
+}
+.pcm-shift-side.from{
+  background:var(--paper-warm);
+  border-radius:8px 0 0 8px;
+}
+.pcm-shift-side.to{
+  background:var(--paper);
+  border:1px solid var(--lime);
+  border-radius:0 8px 8px 0;
+}
+.pcm-shift-label{
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  font-size:12px;
+  letter-spacing:0.25em;
+  color:var(--lime-deep);
+  margin-bottom:14px;
+  text-transform:uppercase;
+}
+.pcm-shift-side.from .pcm-shift-label{color:var(--ink-mute)}
+.pcm-shift-word{
+  font-family:"Noto Serif JP", serif;
+  font-size:clamp(17px, 2vw, 22px);
+  font-weight:600;
+  line-height:1.55;
+}
+.pcm-shift-side.from .pcm-shift-word{color:var(--ink-mute)}
+.pcm-shift-side.to .pcm-shift-word{color:var(--ink)}
+.pcm-shift-arrow{
+  display:flex;
+  align-items:center;
+  padding:0 16px;
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  color:var(--lime-deep);
+  font-size:28px;
+  background:var(--lime-tint);
+}
+
+.pcm-grad-box{
+  background:var(--paper);
+  border-radius:8px;
+  padding:48px;
+  margin-top:48px;
+  border:1px solid var(--lime);
+  position:relative;
+  overflow:hidden;
+}
+.pcm-grad-box::before{
+  content:"FOR PCM GRADUATES";
+  position:absolute;
+  top:20px;
+  right:24px;
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  font-size:11px;
+  letter-spacing:0.2em;
+  color:var(--lime-deep);
+}
+
+.pcm-grad-headline{
+  font-family:"Noto Serif JP", serif;
+  font-size:clamp(20px, 2.6vw, 28px);
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:24px;
+  line-height:1.5;
+  padding-top:24px;
+}
+.pcm-grad-headline .lime{color:var(--lime-deep)}
+
+.pcm-grad-cta{
+  display:inline-block;
+  background:var(--lime);
+  color:var(--ink);
+  font-size:14px;
+  font-weight:600;
+  padding:14px 36px;
+  border-radius:999px;
+  text-decoration:none;
+  letter-spacing:0.1em;
+  margin-top:24px;
+  transition:all 0.3s;
+}
+.pcm-grad-cta:hover{
+  background:var(--lime-deep);
+  color:var(--paper);
+}
+
+/* ──────── プログラム内容 ──────── */
+.program{background:var(--paper)}
+
+.program-pillars{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:20px;
+  margin:56px 0;
+}
+.program-pillar{
+  padding:36px 28px;
+  background:var(--paper-warm);
+  border-radius:8px;
+  border:1px solid var(--line);
+  transition:transform 0.3s, border-color 0.3s;
+}
+.program-pillar:hover{
+  transform:translateY(-4px);
+  border-color:var(--lime);
+}
+.program-pillar-num{
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  font-size:42px;
+  color:var(--lime-deep);
+  line-height:1;
+  margin-bottom:20px;
+  font-weight:500;
+}
+.program-pillar h3{
+  font-family:"Noto Serif JP", serif;
+  font-size:18px;
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:14px;
+  line-height:1.6;
+}
+.program-pillar p{
+  font-size:14px;
+  line-height:1.9;
+  color:var(--ink-soft);
+  margin-bottom:0;
+}
+
+/* ──────── テーマ ──────── */
+.themes{background:var(--paper-warm)}
+
+.themes-list{
+  list-style:none;
+  margin:56px 0;
+}
+.themes-list li{
+  padding:32px 0;
+  border-bottom:1px solid var(--line);
+  display:grid;
+  grid-template-columns:80px 1fr;
+  gap:32px;
+  align-items:baseline;
+}
+.themes-list li:first-child{border-top:1px solid var(--line)}
+.theme-num{
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  font-size:14px;
+  color:var(--lime-deep);
+  letter-spacing:0.15em;
+}
+.theme-content h3{
+  font-family:"Noto Serif JP", serif;
+  font-size:18px;
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:10px;
+  line-height:1.5;
+}
+.theme-content p{
+  font-size:14px;
+  color:var(--ink-mute);
+  line-height:1.85;
+  margin-bottom:0;
+}
+
+/* ──────── 講師 ──────── */
+.coach{background:var(--paper)}
+
+.coach-intro{
+  font-family:"Noto Serif JP", serif;
+  font-size:clamp(19px, 2.4vw, 26px);
+  line-height:1.85;
+  color:var(--ink);
+  font-weight:500;
+  margin:48px 0;
+}
+.coach-intro .lime{color:var(--lime-deep)}
+
+.coach-philosophy{
+  font-size:16px;
+  line-height:2.1;
+  color:var(--ink-soft);
+  margin-bottom:1.6em;
+}
+
+.coach-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:20px;
+  margin:64px 0 32px;
+}
+
+.coach-card{
+  background:var(--paper-warm);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:32px 24px;
+  position:relative;
+  transition:transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.coach-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--lime);
+  box-shadow:0 8px 24px rgba(176,204,59,0.15);
+}
+.coach-card.coming{
+  background:var(--paper);
+  border-style:dashed;
+  opacity:0.7;
+}
+
+.coach-card-num{
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  font-size:13px;
+  letter-spacing:0.2em;
+  color:var(--lime-deep);
+  margin-bottom:20px;
+  text-transform:uppercase;
+}
+
+.coach-avatar{
+  width:88px;
+  height:88px;
+  border-radius:50%;
+  background:var(--lime-tint);
+  border:2px solid var(--lime);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:24px;
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  font-size:32px;
+  color:var(--lime-deep);
+  font-weight:500;
+}
+.coach-card.coming .coach-avatar{
+  background:var(--paper-warm);
+  border-color:var(--line);
+  color:var(--ink-mute);
+  font-size:24px;
+}
+
+.coach-card-name{
+  font-family:"Noto Serif JP", serif;
+  font-size:20px;
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:6px;
+  line-height:1.4;
+}
+.coach-card-name-en{
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  font-size:14px;
+  letter-spacing:0.1em;
+  color:var(--ink-mute);
+  margin-bottom:20px;
+}
+
+.coach-card-role{
+  display:inline-block;
+  font-size:12px;
+  font-weight:500;
+  color:var(--lime-deep);
+  background:var(--lime-tint);
+  padding:6px 14px;
+  border-radius:999px;
+  margin-bottom:20px;
+  letter-spacing:0.05em;
+}
+.coach-card.coming .coach-card-role{
+  color:var(--ink-mute);
+  background:var(--paper-warm);
+}
+
+.coach-card-bio{
+  font-size:13px;
+  line-height:1.95;
+  color:var(--ink-soft);
+  margin-bottom:24px;
+}
+
+.coach-card-creds{
+  padding-top:20px;
+  border-top:1px solid var(--line-soft);
+  list-style:none;
+}
+.coach-card-creds li{
+  font-size:12px;
+  line-height:1.7;
+  color:var(--ink-mute);
+  padding:5px 0;
+  position:relative;
+  padding-left:14px;
+}
+.coach-card-creds li::before{
+  content:"—";
+  position:absolute;
+  left:0;
+  color:var(--lime-deep);
+}
+
+.coach-team-note{
+  background:var(--lime-tint);
+  padding:32px 36px;
+  border-radius:8px;
+  margin-top:32px;
+  font-size:14px;
+  line-height:2;
+  color:var(--ink-soft);
+  border-left:3px solid var(--lime);
+}
+.coach-team-note strong{color:var(--ink);font-weight:600}
+
+/* ──────── BizWaku Circle (コミュニティ) ──────── */
+.circle{
+  background:var(--paper);
+  position:relative;
+  overflow:hidden;
+}
+.circle::before{
+  content:"";
+  position:absolute;
+  top:50%;
+  right:-150px;
+  transform:translateY(-50%);
+  width:300px;
+  height:300px;
+  background:var(--lime-tint);
+  border-radius:50%;
+  opacity:0.4;
+  z-index:0;
+}
+.circle .narrow{position:relative;z-index:1}
+
+.circle-badge{
+  display:inline-block;
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  font-size:11px;
+  letter-spacing:0.25em;
+  color:var(--lime-deep);
+  background:var(--lime-tint);
+  padding:6px 16px;
+  border-radius:999px;
+  text-transform:uppercase;
+  margin-bottom:24px;
+}
+
+.circle h2{
+  font-size:clamp(24px, 3.8vw, 36px);
+  margin-bottom:32px;
+}
+
+.circle-intro{
+  font-size:15px;
+  line-height:2.1;
+  color:var(--ink-soft);
+  margin-bottom:48px;
+}
+
+.circle-features{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:20px;
+  margin:48px 0;
+}
+.circle-feature{
+  padding:28px 24px;
+  background:var(--paper-warm);
+  border-radius:8px;
+  border:1px solid var(--line);
+  transition:border-color 0.3s, transform 0.3s;
+}
+.circle-feature:hover{
+  border-color:var(--lime);
+  transform:translateY(-2px);
+}
+.circle-feature-label{
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  font-size:11px;
+  letter-spacing:0.2em;
+  color:var(--lime-deep);
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+.circle-feature h3{
+  font-family:"Noto Serif JP", serif;
+  font-size:16px;
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:12px;
+  line-height:1.5;
+}
+.circle-feature p{
+  font-size:13px;
+  line-height:1.85;
+  color:var(--ink-soft);
+  margin-bottom:0;
+}
+
+.circle-note{
+  background:var(--lime-tint);
+  border-left:3px solid var(--lime);
+  padding:24px 32px;
+  border-radius:0 8px 8px 0;
+  margin-top:48px;
+  font-size:13px;
+  line-height:1.95;
+  color:var(--ink-soft);
+}
+.circle-note strong{color:var(--ink);font-weight:600}
+
+/* タブレット: 2カラム */
+@media(max-width:1024px){
+  .coach-grid{grid-template-columns:repeat(2, 1fr);gap:20px}
+}
+
+/* ──────── 対象 ──────── */
+.audience{background:var(--lime-tint)}
+.audience-cols{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+  margin:48px 0;
+}
+.audience-col{
+  padding:36px 32px;
+  border-radius:8px;
+}
+.audience-col.yes{
+  background:var(--paper);
+  border:1px solid var(--lime);
+}
+.audience-col.no{
+  background:rgba(251,250,246,0.6);
+  border:1px solid var(--line);
+}
+.audience-col h3{
+  font-family:"Noto Serif JP", serif;
+  font-size:18px;
+  font-weight:600;
+  margin-bottom:22px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line-soft);
+}
+.audience-col.yes h3{color:var(--lime-deep)}
+.audience-col.no h3{color:var(--ink-mute);font-weight:500}
+.audience-list{list-style:none}
+.audience-list li{
+  padding:10px 0;
+  font-size:14px;
+  line-height:1.7;
+  color:var(--ink-soft);
+  position:relative;
+  padding-left:18px;
+}
+.audience-list li::before{
+  position:absolute;
+  left:0;top:18px;
+  width:6px;height:6px;
+  border-radius:50%;
+  content:"";
+  background:var(--lime);
+}
+.audience-col.no .audience-list li::before{
+  background:var(--ink-mute);
+  opacity:0.4;
+}
+
+/* ──────── 体験セッション ──────── */
+.trial{
+  background:var(--ink);
+  color:var(--paper);
+  padding:140px 0;
+  position:relative;
+  overflow:hidden;
+}
+.trial::before{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle, rgba(176,204,59,0.1) 0%, transparent 70%);
+}
+.trial .narrow{position:relative;z-index:1;text-align:center}
+.trial h2{text-align:left;display:inline-block;text-align:center}
+.trial h2::after{left:50%;transform:translateX(-50%)}
+.journey-intro h2::after{left:50%;transform:translateX(-50%)}
+.transformation-intro h2::after{left:50%;transform:translateX(-50%)}
+
+.trial-eyebrow{
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  font-size:13px;
+  letter-spacing:0.3em;
+  color:var(--lime);
+  margin-bottom:32px;
+  text-transform:uppercase;
+}
+.trial-eyebrow::before,
+.trial-eyebrow::after{
+  content:"—";
+  margin:0 12px;
+  opacity:0.6;
+}
+
+.trial-headline{
+  font-family:"Noto Serif JP", serif;
+  font-size:clamp(28px, 4.5vw, 44px);
+  font-weight:600;
+  line-height:1.55;
+  color:var(--paper);
+  margin-bottom:32px;
+}
+.trial-headline .lime{color:var(--lime)}
+
+.trial-body{
+  font-size:16px;
+  line-height:2.1;
+  color:rgba(251,250,246,0.85);
+  margin:32px auto 48px;
+  max-width:620px;
+}
+
+.trial-card{
+  background:rgba(251,250,246,0.05);
+  border:1px solid rgba(176,204,59,0.4);
+  padding:40px 48px;
+  border-radius:12px;
+  margin:48px auto;
+  max-width:520px;
+}
+.trial-card-label{
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  font-size:13px;
+  letter-spacing:0.25em;
+  color:var(--lime-soft);
+  margin-bottom:16px;
+  text-transform:uppercase;
+}
+.trial-card-title{
+  font-family:"Noto Serif JP", serif;
+  font-size:22px;
+  font-weight:600;
+  color:var(--paper);
+  margin-bottom:14px;
+  line-height:1.5;
+}
+.trial-card-meta{
+  font-size:14px;
+  color:rgba(251,250,246,0.7);
+  letter-spacing:0.1em;
+  margin-bottom:28px;
+}
+.trial-card-meta span{color:var(--lime-soft);margin:0 6px}
+
+.trial-cta{
+  display:inline-block;
+  background:var(--lime);
+  color:var(--ink);
+  font-family:"Noto Sans JP", sans-serif;
+  font-size:16px;
+  font-weight:600;
+  padding:22px 64px;
+  text-decoration:none;
+  letter-spacing:0.15em;
+  border-radius:999px;
+  transition:all 0.3s;
+}
+.trial-cta:hover{
+  background:var(--lime-soft);
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(176,204,59,0.3);
+}
+
+.trial-note{
+  font-size:12px;
+  color:rgba(251,250,246,0.55);
+  margin-top:24px;
+  letter-spacing:0.05em;
+  font-style:italic;
+}
+
+/* ──────── FAQ ──────── */
+.faq{background:var(--paper-warm)}
+.faq-list{margin:48px 0;border-top:1px solid var(--line)}
+
+.faq-item{
+  border-bottom:1px solid var(--line);
+}
+.faq-q{
+  width:100%;
+  background:transparent;
+  border:none;
+  padding:24px 0;
+  text-align:left;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:24px;
+  font-family:"Noto Serif JP", serif;
+  font-size:16px;
+  font-weight:600;
+  color:var(--ink);
+  line-height:1.6;
+  transition:color 0.3s;
+}
+.faq-q:hover{color:var(--lime-deep)}
+.faq-q-label{
+  display:flex;
+  align-items:baseline;
+  gap:16px;
+  flex:1;
+}
+.faq-q-num{
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  font-size:13px;
+  color:var(--lime-deep);
+  letter-spacing:0.15em;
+  flex-shrink:0;
+  font-weight:500;
+}
+.faq-icon{
+  width:24px;
+  height:24px;
+  position:relative;
+  flex-shrink:0;
+  border-radius:50%;
+  background:var(--lime-tint);
+  transition:background 0.3s;
+}
+.faq-q:hover .faq-icon{background:var(--lime)}
+.faq-icon::before,
+.faq-icon::after{
+  content:"";
+  position:absolute;
+  background:var(--lime-deep);
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+}
+.faq-icon::before{width:12px;height:1.5px}
+.faq-icon::after{
+  width:1.5px;
+  height:12px;
+  transition:transform 0.4s;
+}
+.faq-q[aria-expanded="true"] .faq-icon::after{
+  transform:translate(-50%, -50%) rotate(90deg);
+}
+.faq-q[aria-expanded="true"] .faq-icon{background:var(--lime)}
+
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.5s ease;
+}
+.faq-a{
+  font-size:14px;
+  line-height:2;
+  color:var(--ink-soft);
+  padding:4px 0 28px 32px;
+  margin-bottom:0;
+}
+.faq-a a{
+  color:var(--lime-deep);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+/* ──────── クロージング ──────── */
+.closing{
+  background:var(--paper);
+  padding:140px 0;
+}
+.closing-stack{margin:40px 0}
+.closing-stack p{
+  font-family:"Noto Serif JP", serif;
+  font-size:clamp(17px, 2.2vw, 22px);
+  line-height:1.7;
+  color:var(--ink);
+  margin-bottom:0.3em;
+  font-weight:400;
+}
+.closing-emphasis{
+  font-family:"Noto Serif JP", serif;
+  font-size:clamp(22px, 3.4vw, 36px);
+  line-height:1.55;
+  color:var(--ink);
+  font-weight:600;
+  margin:56px 0;
+}
+.closing-emphasis .lime{color:var(--lime-deep)}
+
+/* ──────── フッター ──────── */
+footer{
+  background:var(--ink);
+  color:rgba(251,250,246,0.5);
+  padding:48px 32px;
+  text-align:center;
+  font-size:12px;
+  letter-spacing:0.1em;
+  border-top:1px solid rgba(251,250,246,0.1);
+}
+footer .brand{
+  font-family:"Cormorant Garamond", serif;
+  font-style:italic;
+  font-size:14px;
+  color:var(--lime);
+  margin-bottom:12px;
+}
+footer .brand-mark{
+  display:inline-block;
+  width:6px;height:6px;
+  background:var(--lime);
+  border-radius:50%;
+  margin-right:8px;
+  vertical-align:middle;
+}
+
+/* ──────── スクロール演出 ──────── */
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity 1s ease, transform 1s ease;
+}
+.reveal.in-view{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ──────── レスポンシブ ──────── */
+@media(max-width:768px){
+  .nav{padding:16px 20px}
+  .nav-cta{padding:8px 14px;font-size:11px}
+  section{padding:80px 0}
+  .hero{padding:120px 20px 80px;min-height:auto}
+  .container, .narrow{padding:0 24px}
+  .calling-list{grid-template-columns:1fr;gap:12px}
+  .alone-stack p.indent{padding-left:16px}
+  .alone-stack p.indent-2{padding-left:32px}
+  .transform-grid{grid-template-columns:1fr;gap:16px}
+  .transform-arrow{transform:rotate(90deg);padding:8px 0}
+  .transform-col{padding:32px 24px}
+  .journey-flow::before{left:32px;top:40px;bottom:40px}
+  .step{grid-template-columns:64px 1fr;gap:20px}
+  .step-marker{width:64px;height:64px}
+  .step-marker .num{font-size:24px}
+  .step-marker .label{font-size:8px}
+  .step-content{padding:20px 24px}
+  .pcm-grad-box{padding:32px 24px}
+  .pcm-caution{padding:28px 24px;margin:40px 0}
+  .pcm-shift{grid-template-columns:1fr;gap:8px;margin:40px 0}
+  .pcm-shift-side.from{border-radius:8px 8px 0 0}
+  .pcm-shift-side.to{border-radius:0 0 8px 8px}
+  .pcm-shift-arrow{justify-content:center;padding:12px 0;transform:rotate(90deg);background:transparent}
+  .circle-features{grid-template-columns:1fr;gap:12px}
+  .circle-feature{padding:24px 22px}
+  .circle-note{padding:20px 24px}
+  .program-pillars{grid-template-columns:1fr;gap:16px}
+  .themes-list li{grid-template-columns:60px 1fr;gap:20px;padding:24px 0}
+  .audience-cols{grid-template-columns:1fr;gap:16px}
+  .audience-col{padding:28px 24px}
+  .coach-grid{grid-template-columns:1fr;gap:16px}
+  .coach-card{padding:28px 24px}
+  .coach-team-note{padding:24px}
+  .trial-card{padding:32px 28px}
+  .faq-a{padding-left:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ======== NAV ======== -->
+<nav class="nav">
+  <div class="nav-brand"><span class="nav-brand-mark"></span>BizWaku Coaching</div>
+  <a href="#trial" class="nav-cta">体験セッション</a>
+</nav>
+
+<!-- ======== HERO ======== -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Executive Coaching for Professionals</div>
+
+    <div class="hero-pretext">
+      正解を出し続けてきた、士業のあなたへ。<br>
+      役割や肩書きの枠を超えて、<br>
+      自分の人生を、選び直す時間。
+    </div>
+
+    <h1 class="hero-headline">
+      もう、<br>
+      <span class="lime">「正論」だけ</span>では、<br>
+      動かない。
+    </h1>
+
+    <div class="hero-divider"></div>
+
+    <div class="hero-program">
+      士業のためのエグゼクティブコーチング
+    </div>
+    <div class="hero-program-en">— Coaching for those who lead with knowledge —</div>
+
+    <div class="hero-cta-group">
+      <a href="#trial" class="hero-cta">体験セッションを申し込む</a>
+      <div class="hero-cta-sub">まずはPCM講座から、という方は <a href="#journey">こちら</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== 呼びかけ ======== -->
+<section class="calling">
+  <div class="narrow reveal">
+    <div class="section-eyebrow" data-num="01">このコーチングが向き合うもの</div>
+    <h2>専門知識では、<br>解けない問いが、<br><span class="underline">残っていませんか。</span></h2>
+
+    <p>税法も、法律も、社会保険も、許認可も。<br>
+    あなたは、長年かけて、専門知識を磨き上げてきました。<br>
+    だからこそ、クライアントから信頼され、責任ある役割を担ってきた。</p>
+
+    <div class="calling-quote">
+      でも、専門知識の外側には、<br>
+      <span class="lime">「答えのない問い」</span>が、<br>
+      たくさん残されている。
+    </div>
+
+    <ul class="calling-list">
+      <li>事務所をどこまで大きくするのか</li>
+      <li>クライアントとの関係を、どう深めるのか</li>
+      <li>スタッフをどう育て、どう任せるのか</li>
+      <li>家族との時間と、どうバランスを取るのか</li>
+      <li>10年後の自分は、どこにいたいのか</li>
+      <li>そもそも、何のためにこの仕事をしているのか</li>
+    </ul>
+
+    <p>これらの問いに、税法や判例は、答えてくれません。<br>
+    そして、誰かに相談しようとしても、士業のあなたの立場を、本当に理解してくれる人は、なかなか見つからない。</p>
+  </div>
+</section>
+
+<!-- ======== 一人で抱えている ======== -->
+<section class="alone">
+  <div class="narrow reveal">
+    <div class="section-eyebrow" data-num="02">一人で、抱えていませんか</div>
+    <h2>士業のリーダーは、<br>孤独です。</h2>
+
+    <p>表向きは、安定して見えている。事務所も回っている。クライアントもついている。<br>
+    でも、本当のところは、誰にも言えない。</p>
+
+    <div class="alone-quote">
+      自分の本音を、<br>
+      安心して話せる場所が、ない。
+    </div>
+
+    <div class="alone-stack">
+      <p>クライアントには、強くいなくてはならない。</p>
+      <p class="indent">スタッフには、頼りがいを示さなくてはならない。</p>
+      <p class="indent-2">家族には、心配をかけてはならない。</p>
+      <p class="conclude">— だから、誰にも、相談できない。</p>
+    </div>
+
+    <p>事業は伸びているのに、なぜか満たされない。役割を果たしているのに、なぜか虚しい。<br>
+    正解を出し続けてきたからこそ、自分が本当に何を望んでいるのかが、わからなくなっている。</p>
+
+    <p>そんな自分を、責める必要はありません。<br>
+    ただ、そろそろ、<strong>自分自身に問いを向ける時間</strong>が、必要なだけかもしれません。</p>
+  </div>
+</section>
+
+<!-- ======== Before/After 変革 ======== -->
+<section class="transformation">
+  <div class="container reveal">
+    <div class="narrow transformation-intro" style="padding-left:0;padding-right:0;">
+      <div class="section-eyebrow" data-num="03">半年後、1年後</div>
+      <h2>正解を出し続ける私から、<br><span class="lime">自分の人生を選ぶ私へ。</span></h2>
+      <p>このコーチングは、知識を増やすためではなく、<strong>あなた自身を取り戻す</strong>ためのプログラムです。半年、1年と継続することで、見えてくる景色が、確かに変わります。</p>
+    </div>
+
+    <div class="transform-grid">
+      <div class="transform-col before">
+        <div class="transform-label-wrap"><div class="transform-label">— Before</div></div>
+        <div class="transform-title">正解を出し続ける、<br>私</div>
+        <ul class="transform-list">
+          <li>正論で人を動かそうとする</li>
+          <li>感情を切り捨てて判断する</li>
+          <li>クライアントの本音が読めない</li>
+          <li>スタッフへの指示が一方通行</li>
+          <li>「やるべきこと」に縛られている</li>
+          <li>休んでいても、仕事が頭から離れない</li>
+          <li>自分が本当に何をしたいのか、わからない</li>
+          <li>誰にも本音を話せず、消耗している</li>
+        </ul>
+      </div>
+      <div class="transform-arrow">→</div>
+      <div class="transform-col after">
+        <div class="transform-label-wrap"><div class="transform-label">— After</div></div>
+        <div class="transform-title">自分の人生を選ぶ、<br>私</div>
+        <ul class="transform-list">
+          <li>相手の世界観に寄り添って関われる</li>
+          <li>論理と感情の両方を、扱える</li>
+          <li>クライアントの本音を引き出せる</li>
+          <li>スタッフが自走するチームになる</li>
+          <li>「やりたいこと」から行動を選べる</li>
+          <li>仕事と人生の境界線が、健やかになる</li>
+          <li>自分の本音と、つながり直している</li>
+          <li>定期的に、本音を話せる場所がある</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="text-align:center;font-style:italic;color:var(--ink-mute);margin-top:48px;">
+      この変化は、一度の対話では生まれません。<br>
+      でも、継続的に問いを重ねていくと、確実に景色が変わります。
+    </p>
+  </div>
+</section>
+
+<!-- ======== 3 Steps Journey ======== -->
+<section class="journey" id="journey">
+  <div class="narrow reveal">
+    <div class="journey-intro">
+      <div class="section-eyebrow" data-num="04" style="justify-content:center">変革への道筋</div>
+      <h2>変革には、<br><span class="lime">道筋</span>があります。</h2>
+      <p>いきなり深い対話に入るのではなく、まず自分と相手の構造を理解し、その地図を手にした上で、実際に歩く。<br>このコーチングは、3つのステップで進みます。</p>
+    </div>
+
+    <div class="journey-flow">
+
+      <!-- Step 0: PCM -->
+      <div class="step">
+        <div class="step-marker">
+          <span class="label">Step</span>
+          <span class="num">0</span>
+        </div>
+        <div class="step-content">
+          <div class="step-subtitle">— Get the map</div>
+          <h3 class="step-title">PCM講座で、地図を手に入れる</h3>
+          <p class="step-desc">PCM(Process Communication Model)は、自分と相手の取扱説明書を手に入れるための、行動科学に基づく理論です。コーチングに入る前に、まずこの地図を持っておくことで、対話の解像度が一気に上がります。</p>
+          <p class="step-desc" style="margin-top:-8px;font-size:13px;color:var(--ink-mute);font-style:italic;">※ すでにPCMを学ばれている方は、Step 1からどうぞ。</p>
+          <a href="#" class="step-cta">PCM講座の詳細を見る</a>
+        </div>
+      </div>
+
+      <!-- Step 1: 体験セッション -->
+      <div class="step featured">
+        <div class="step-marker">
+          <span class="label">Step</span>
+          <span class="num">1</span>
+        </div>
+        <div class="step-content">
+          <div class="step-subtitle">— Meet your coach</div>
+          <h3 class="step-title">体験セッションで、コーチングを体感する</h3>
+          <p class="step-desc">いきなり継続契約を結ぶ前に、まず60分の体験セッションで、コーチングがどんなものかを実際に味わっていただきます。あなたの今のテーマを一つ、対話の中で扱います。受けた後、本格的に始めるかどうかを、ゆっくり決めてください。</p>
+          <a href="#trial" class="step-cta primary">体験セッションを申し込む</a>
+        </div>
+      </div>
+
+      <!-- Step 2: 継続コーチング -->
+      <div class="step">
+        <div class="step-marker">
+          <span class="label">Step</span>
+          <span class="num">2</span>
+        </div>
+        <div class="step-content">
+          <div class="step-subtitle">— Walk together</div>
+          <h3 class="step-title">継続コーチングで、自分を生き直す</h3>
+          <p class="step-desc">月2回ペースで、半年、1年と続けていきます。PCMという地図も一つの視点として活かしながら、自分自身の内側にある問いと、ゆっくり向き合う時間です。一度の対話で人は変わりませんが、対話を重ねるうちに、あなたの人生の主役が、確かにあなた自身に戻っていきます。</p>
+          <p class="step-desc" style="font-size:13px;color:var(--ink-mute);font-style:italic;">※ 期間別プログラムをご用意しています。詳細は、体験セッションの中でご案内します。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======== PCM受講者向け ======== -->
+<section class="for-pcm-graduates">
+  <div class="narrow reveal">
+    <div class="section-eyebrow" data-num="05">PCM講座を受けた、あなたへ</div>
+    <h2>地図を、手にしたあなたへ。<br><span class="lime">一つだけ、お伝えしたいこと。</span></h2>
+
+    <p>PCM講座で、あなたは自分と相手の取扱説明書を手に入れました。<br>
+    自分はどんな世界を見ていたのか。相手はどんな世界を見ていたのか。なぜすれ違っていたのか。<br>
+    その構造が、見えるようになったはずです。</p>
+
+    <div class="pcm-caution">
+      <div class="pcm-caution-label">— A gentle reminder</div>
+      <h3 class="pcm-caution-headline">
+        どうか、PCMという<span class="lime">型に</span>、<br>
+        自分も、人も、はめないで。
+      </h3>
+      <p>PCMは、人を分類するためのものではありません。<br>
+      自分や相手を理解するための、たくさんあるレンズのうちの<strong>ひとつ</strong>でしかありません。</p>
+      <p>「自分はこのタイプだから、こうなんだ」<br>
+      「あの人はあのタイプだから、こう関わればいい」<br>
+      ──そう枠にはめた瞬間に、人は、本当の自分から少しずつ離れていきます。</p>
+      <p>あなたはタイプではない。あなたは、もっと、はるかに広い。<br>
+      相手もタイプではない。相手も、毎瞬、変わっていく生きた存在です。</p>
+    </div>
+
+    <p>では、PCMで得た学びを、どう活かしていけばいいのか。<br>
+    答えは、シンプルです。</p>
+
+    <div class="pcm-shift">
+      <div class="pcm-shift-side from">
+        <div class="pcm-shift-label">— Outside</div>
+        <div class="pcm-shift-word">外側から、<br>人を理解する</div>
+      </div>
+      <div class="pcm-shift-arrow">→</div>
+      <div class="pcm-shift-side to">
+        <div class="pcm-shift-label">— Inside</div>
+        <div class="pcm-shift-word">自分自身に、<br>問いを向ける</div>
+      </div>
+    </div>
+
+    <p>PCMという地図も一つの視点として活かしながら、<br>
+    自分自身の内側に、問いを向け直す時間が、必要なのです。</p>
+
+    <p>「私は本当は、何を大切にしているのか」<br>
+    「私は本当は、何を望んでいるのか」<br>
+    「私は、どう在りたいのか」<br>
+    ──これらの問いに、PCMは答えてくれません。これらに答えられるのは、あなた自身だけです。</p>
+
+    <div class="pcm-grad-box">
+      <h3 class="pcm-grad-headline">
+        だから、PCMの先にあるのは、<br>
+        <span class="lime">コーアクティブ・コーチング</span>。
+      </h3>
+      <p style="margin-bottom:16px;">コーアクティブ・コーチングは、答えを外側から与えるものではありません。あなたの内側にすでにある答えに、あなた自身が、自分でたどり着くための対話の場です。</p>
+      <p style="margin-bottom:24px;">PCMで他者や自分を「理解する」ことを学んだあなたが、次に向き合うのは──自分自身に「問いを持つ」こと。自分を「知る」こと。そして、自分の人生を、自分で「選ぶ」こと。</p>
+      <p style="font-family:'Noto Serif JP',serif;font-size:17px;font-weight:600;color:var(--ink);line-height:1.7;margin-bottom:28px;border-top:1px solid var(--line-soft);padding-top:24px;">あなたが、あなた自身の人生の<span style="color:var(--lime-deep);">本当の主役</span>として歩むために。<br>豊かで、満たされた人生を、あなた自身の足で生きていくために。</p>
+      <a href="#trial" class="pcm-grad-cta">体験セッションを申し込む</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======== プログラム内容 ======== -->
+<section class="program">
+  <div class="narrow reveal">
+    <div class="section-eyebrow" data-num="06">このコーチングで起きること</div>
+    <h2>このコーチングが、<br>あなたに提供するもの。</h2>
+    <p>知識を増やすためのコーチングではありません。あなたの中にすでにある答えに、自分自身でたどり着くための時間です。</p>
+
+    <div class="program-pillars">
+      <div class="program-pillar">
+        <div class="program-pillar-num">01</div>
+        <h3>本音を、扱える場</h3>
+        <p>クライアントにも、スタッフにも、家族にも言えない本音を、安心して話せる場所。守秘義務のもと、士業のリーダー特有の状況を理解した上で、深く聴きます。</p>
+      </div>
+      <div class="program-pillar">
+        <div class="program-pillar-num">02</div>
+        <h3>新しい問いを、立てる</h3>
+        <p>正解を出すのではなく、新しい問いを立てる場所。コーチがあなたに問いかけることで、自分でも気づいていなかった視点や、本当の願いが、ゆっくりと浮かび上がってきます。</p>
+      </div>
+      <div class="program-pillar">
+        <div class="program-pillar-num">03</div>
+        <h3>選び直す、行動を</h3>
+        <p>気づきだけで終わらせない。次のセッションまでに、何を試してみるか。何を選び直すか。具体的な行動に落とし込みながら、確実に変化を積み上げます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== テーマ ======== -->
+<section class="themes">
+  <div class="narrow reveal">
+    <div class="section-eyebrow" data-num="07">このコーチングで扱うテーマ</div>
+    <h2>あなたが、<br>今、向き合っているテーマを。</h2>
+    <p>テーマは、あなたが持ってくるものを扱います。よくあるテーマには、以下のようなものがあります。</p>
+
+    <ul class="themes-list">
+      <li>
+        <div class="theme-num">No. 01</div>
+        <div class="theme-content">
+          <h3>事務所経営とリーダーシップ</h3>
+          <p>事務所をどう成長させるか、どう仕組み化するか、どう任せるか。経営判断の背景にある自分の価値観を、整理し直す。</p>
+        </div>
+      </li>
+      <li>
+        <div class="theme-num">No. 02</div>
+        <div class="theme-content">
+          <h3>スタッフ育成と関係性</h3>
+          <p>スタッフが自走しない、思うように育たない、定着しない。表面の課題の奥にある、自分の関わり方のパターンを見つめ直す。</p>
+        </div>
+      </li>
+      <li>
+        <div class="theme-num">No. 03</div>
+        <div class="theme-content">
+          <h3>クライアントとの深い信頼関係</h3>
+          <p>専門性だけでは築けない、本音で話せる関係。クライアントの表面の依頼の奥にある、本当のニーズに気づける関わり方。</p>
+        </div>
+      </li>
+      <li>
+        <div class="theme-num">No. 04</div>
+        <div class="theme-content">
+          <h3>自分の本音と、これからの人生</h3>
+          <p>10年後、20年後、自分はどう生きていたいのか。役割や肩書きを脱いだ自分の本音と、向き合う時間。</p>
+        </div>
+      </li>
+      <li>
+        <div class="theme-num">No. 05</div>
+        <div class="theme-content">
+          <h3>家族との時間、心身の健康</h3>
+          <p>仕事だけが人生ではない。家族、健康、自分の時間、すべての領域を含めて、健やかなバランスを設計し直す。</p>
+        </div>
+      </li>
+      <li>
+        <div class="theme-num">No. 06</div>
+        <div class="theme-content">
+          <h3>自分の在り方と、リーダーシップ</h3>
+          <p>「何をするか」より「どう在るか」。リーダーとしての自分の在り方を、自分の言葉で、定義し直す。</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======== 講師 ======== -->
+<section class="coach">
+  <div class="narrow reveal">
+    <div class="section-eyebrow" data-num="08">コーチ陣について</div>
+    <h2>士業の世界を知る、<br><span class="lime">4人のコーチ</span>。</h2>
+
+    <div class="coach-intro">
+      士業の現場を、<span class="lime">外からも、内からも</span>知る人たちです。
+    </div>
+
+    <p class="coach-philosophy">このコーチングのコーチ陣は、全員が士業の世界、あるいは士業に近い専門領域を、自らの実務として歩んできた人たちです。だからこそ、士業のリーダーが抱える複雑さを、構造としても、感情としても、理解した上で対話ができます。</p>
+
+    <p class="coach-philosophy">そして全員が、米国CTI認定CPCCコーチとして、人の本音や可能性に関わるコーチングの世界で訓練を重ねています。専門性と人間性、論理と感情、事実と本音──両方を扱えるコーチからのみ、深い対話が生まれます。</p>
+
+    <div class="coach-grid">
+
+      <!-- Coach 1: 高垣陽平 -->
+      <div class="coach-card">
+        <div class="coach-card-num">— Coach 01</div>
+        <div class="coach-avatar">T</div>
+        <h3 class="coach-card-name">高垣 陽平</h3>
+        <div class="coach-card-name-en">Yohei Takagaki</div>
+        <div class="coach-card-role">元検察官 / PCMトレーナー</div>
+        <p class="coach-card-bio">元検察官として、長年にわたり人の話を聞き、事実と本音の両方を扱う訓練を積んできた経歴を持つ。現在はPCM認定トレーナー、CPCCコーチとして、言葉にならない背景に光を当てる対話を実践。論理と感情、両方を扱える視点で、士業のリーダーに伴走する。</p>
+        <ul class="coach-card-creds">
+          <li>元検察官</li>
+          <li>米国CTI認定 CPCCコーチ</li>
+          <li>PCM認定トレーナー</li>
+        </ul>
+      </div>
+
+      <!-- Coach 2: 二田水尚 -->
+      <div class="coach-card">
+        <div class="coach-card-num">— Coach 02</div>
+        <div class="coach-avatar">N</div>
+        <h3 class="coach-card-name">二田水 尚</h3>
+        <div class="coach-card-name-en">Nao Nitamizu</div>
+        <div class="coach-card-role">税理士 / 社外CFO</div>
+        <p class="coach-card-bio">税理士法人aoitokei代表税理士、株式会社ビズワク共同創業者。15年以上の税理士キャリアで、大手人材企業の税務マネージャーを経て、現在は複数企業の社外CFOとして経営者の数字と意思決定に伴走。「想い × 数字 × 行動」を軸に、数字の背景にある経営者の本音を引き出すコーチングを行う。</p>
+        <ul class="coach-card-creds">
+          <li>税理士</li>
+          <li>米国CTI認定 CPCCコーチ</li>
+          <li>NLP認定</li>
+          <li>株式会社ビズワク 共同創業者</li>
+        </ul>
+      </div>
+
+      <!-- Coach 3: 堀田伸吾 -->
+      <div class="coach-card">
+        <div class="coach-card-num">— Coach 03</div>
+        <div class="coach-avatar">H</div>
+        <h3 class="coach-card-name">堀田 伸吾</h3>
+        <div class="coach-card-name-en">Shingo Hotta</div>
+        <div class="coach-card-role">弁護士</div>
+        <p class="coach-card-bio">もりびと法律事務所所属。現役の弁護士として、企業法務や個人の相談に幅広く向き合う一方、コーチングの世界でも訓練を重ねる。法律の枠を超えて、人の人生や事業の本質的な問いに、対話を通じて寄り添う実践を続けている。</p>
+        <ul class="coach-card-creds">
+          <li>弁護士</li>
+          <li>米国CTI認定 CPCCコーチ</li>
+          <li>もりびと法律事務所</li>
+        </ul>
+      </div>
+
+      <!-- Coach 4: Coming Soon -->
+      <div class="coach-card coming">
+        <div class="coach-card-num">— Coach 04</div>
+        <div class="coach-avatar">+</div>
+        <h3 class="coach-card-name">Coming Soon</h3>
+        <div class="coach-card-name-en">— To be announced</div>
+        <div class="coach-card-role">社会保険労務士</div>
+        <p class="coach-card-bio">現役の社会保険労務士かつCPCCコーチが、まもなくチームに加わります。人と組織、労務と経営の現場を熟知した立場から、士業のリーダーの伴走を担っていただく予定です。</p>
+        <ul class="coach-card-creds">
+          <li>社会保険労務士</li>
+          <li>米国CTI認定 CPCCコーチ</li>
+          <li>※ 詳細は近日公開</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="coach-team-note">
+      <strong>あなたに合うコーチを、選べます。</strong><br>
+      体験セッションでは、ご希望のコーチをお選びいただけます。プロフィールを読んで気になる方を指名いただくか、迷う場合はこちらでマッチングのご相談にも応じます。継続コーチングは、体験セッションを担当したコーチが、そのまま伴走します。
+    </div>
+  </div>
+</section>
+
+<!-- ======== 対象 ======== -->
+<section class="audience">
+  <div class="narrow reveal">
+    <div class="section-eyebrow" data-num="09">このコーチングが届く方</div>
+    <h2>こんなあなたに、<br>届けたいです。</h2>
+
+    <div class="audience-cols">
+      <div class="audience-col yes">
+        <h3>こんな方へ</h3>
+        <ul class="audience-list">
+          <li>税理士、弁護士、社労士、行政書士、司法書士などの士業の代表・パートナー</li>
+          <li>事業は順調なのに、なぜか満たされない方</li>
+          <li>役割を脱いだ自分の本音と、向き合いたい方</li>
+          <li>本音を話せる場所を、必要としている方</li>
+          <li>スタッフ育成や事務所経営に、深い問いを持っている方</li>
+          <li>10年後の自分を、自分で選びたい方</li>
+          <li>PCM講座を受講し、その先に進みたい方</li>
+          <li>専門知識の外側に、答えを探している方</li>
+        </ul>
+      </div>
+
+      <div class="audience-col no">
+        <h3>おすすめしない方</h3>
+        <ul class="audience-list">
+          <li>具体的なノウハウやテクニックだけを求める方</li>
+          <li>コーチに答えを出してほしい方</li>
+          <li>自分の在り方を見つめることに関心がない方</li>
+          <li>短期的な成果のみを求める方</li>
+          <li>本音を扱うことに、抵抗が強い方</li>
+        </ul>
+        <p style="font-size:13px;color:var(--ink-mute);margin-top:20px;line-height:1.8;font-style:italic;">このコーチングは、答えを与えるものではなく、あなたの中の答えを引き出すための、対話の場です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== 体験セッション ======== -->
+<section class="trial" id="trial">
+  <div class="narrow reveal">
+    <div class="trial-eyebrow">A Single Session, To Start</div>
+
+    <h2 class="trial-headline">
+      まずは60分、<br>
+      <span class="lime">本音を、話してみる</span>ところから。
+    </h2>
+
+    <p class="trial-body">
+      いきなり継続契約を結ぶ必要は、ありません。<br>
+      まず60分、あなたの今のテーマを、実際にコーチと一緒に扱ってみてください。<br>
+      コーチングという対話が、どんなものか。あなた自身に、合うかどうか。<br>
+      実際に体験した上で、ゆっくり決めていただきます。
+    </p>
+
+    <div class="trial-card">
+      <div class="trial-card-label">— Trial Session</div>
+      <div class="trial-card-title">体験セッション</div>
+      <div class="trial-card-meta">60分 <span>/</span> オンライン <span>/</span> 1対1</div>
+      <p style="font-size:13px;color:rgba(251,250,246,0.75);margin-bottom:28px;line-height:1.8;">ご希望のコーチを、お選びいただけます。</p>
+      <a href="#" class="trial-cta">申し込む</a>
+    </div>
+
+    <p class="trial-note">
+      ※ 継続プログラムの詳細は、体験セッションの中でご案内します。<br>
+      ※ 体験後に無理な勧誘は一切ありません。
+    </p>
+  </div>
+</section>
+
+<!-- ======== BizWaku Circle (コミュニティ) ======== -->
+<section class="circle">
+  <div class="narrow reveal">
+    <div class="circle-badge">— For Coaching Members Only</div>
+    <div class="section-eyebrow" data-num="10">コーチング受講者の、もうひとつの場</div>
+    <h2>個の対話の、その先に。<br><span class="lime">同志と出会う場</span>を。</h2>
+
+    <p class="circle-intro">コーチングは、自分自身と深く向き合う、一人ひとりの時間です。<br>
+    でも、その先には、同じように人と向き合い、同じように経営や人生に問いを持つ士業の仲間と、つながれる場所も必要かもしれません。<br>
+    <strong style="color:var(--ink);">BizWaku Circle</strong> は、コーチングを受けている方だけに開かれた、士業のための小さなコミュニティです。</p>
+
+    <div class="circle-features">
+      <div class="circle-feature">
+        <div class="circle-feature-label">— Learning</div>
+        <h3>学びのシェア会</h3>
+        <p>メンバー同士が、自分の専門領域や最近の気づきをシェアする場。異なる士業の視点が交わることで、新しい景色が見えてきます。</p>
+      </div>
+      <div class="circle-feature">
+        <div class="circle-feature-label">— Management</div>
+        <h3>経営塾</h3>
+        <p>事務所経営、組織づくり、数字の使い方、リーダーシップ。同じ立場の仲間と、深く本音で語れる経営の学びの場です。</p>
+      </div>
+      <div class="circle-feature">
+        <div class="circle-feature-label">— Network</div>
+        <h3>仕事・プライベートの交流</h3>
+        <p>クライアント紹介やコラボレーション、そしてただ集まって話す時間。仕事の枠を超えた、長く続く関係性が育っていきます。</p>
+      </div>
+    </div>
+
+    <div class="circle-note">
+      <strong>BizWaku Circleについて</strong><br>
+      ご参加は、コーチングを受講されている方のみとさせていただいています。これは、本音で安心して話せる場の質を、丁寧に守るためです。コミュニティの詳細や参加の流れは、体験セッションでお話ししています。
+    </div>
+  </div>
+</section>
+
+<!-- ======== FAQ ======== -->
+<section class="faq">
+  <div class="narrow reveal">
+    <div class="section-eyebrow" data-num="11">よくあるご質問</div>
+    <h2>Frequently Asked</h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" data-faq="faq-1">
+          <span class="faq-q-label"><span class="faq-q-num">Q.01</span>コーチングを受けたことがないのですが、大丈夫ですか。</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer" id="faq-1">
+          <p class="faq-a">大丈夫です。体験セッションでは、コーチングがどんなものかを実際に体感していただきます。事前知識は必要ありません。</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" data-faq="faq-2">
+          <span class="faq-q-label"><span class="faq-q-num">Q.02</span>PCM講座を受けていなくても、コーチングを受けられますか。</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer" id="faq-2">
+          <p class="faq-a">受けられます。ただし、PCM講座を先に受けていただくと、自分と相手の構造的な理解が深まっているため、コーチングの解像度が一段上がります。順番としては、まずPCM講座、その後コーチング、というStep構造をおすすめしています。詳しくは <a href="#">PCM講座のページ</a> をご覧ください。</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" data-faq="faq-3">
+          <span class="faq-q-label"><span class="faq-q-num">Q.03</span>コーチは選べますか。</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer" id="faq-3">
+          <p class="faq-a">はい、選べます。コーチ陣のプロフィールをご覧の上、気になる方を指名してお申し込みください。迷う場合は、あなたが今向き合っているテーマをお伺いした上で、こちらでマッチングのご提案もできます。継続コーチングは、体験セッションを担当したコーチが、そのまま伴走します。</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" data-faq="faq-4">
+          <span class="faq-q-label"><span class="faq-q-num">Q.04</span>すでにPCM講座を受けています。コーチングではPCMを使いますか。</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer" id="faq-4">
+          <p class="faq-a">PCMの視点を必要に応じて織り込むことはあります。ただ、PCMは「人を理解するレンズの一つ」であって、あなたを枠にはめる道具ではありません。コーアクティブ・コーチングが大切にしているのは、PCMを含むあらゆる視点を一つの参考として活かしながら、あくまであなた自身の内側にある答えに、あなた自身でたどり着いていただくことです。</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" data-faq="faq-5">
+          <span class="faq-q-label"><span class="faq-q-num">Q.05</span>具体的な経営課題の相談もできますか。</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer" id="faq-5">
+          <p class="faq-a">テーマはあなたが持ってきていただくものを扱います。経営課題の背景にある、あなた自身の判断軸や価値観に光を当てていきます。コンサルティングのように答えを出すのではなく、あなた自身の答えを引き出すスタイルです。</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" data-faq="faq-6">
+          <span class="faq-q-label"><span class="faq-q-num">Q.06</span>守秘義務はありますか。</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer" id="faq-6">
+          <p class="faq-a">もちろんあります。コーチング業界の倫理規定に基づき、セッション内でお話しいただいた内容は、すべて秘匿されます。安心して本音を話していただける場として、設計しています。</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" data-faq="faq-7">
+          <span class="faq-q-label"><span class="faq-q-num">Q.07</span>どのくらいの期間、続けるものですか。</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer" id="faq-7">
+          <p class="faq-a">最低3ヶ月、推奨は6ヶ月〜1年です。人の在り方や行動パターンは、短期間では変わりません。継続することで、確実に景色が変わります。期間別プログラムの詳細は、体験セッションでご案内します。</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" data-faq="faq-8">
+          <span class="faq-q-label"><span class="faq-q-num">Q.08</span>料金はどのくらいですか。</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer" id="faq-8">
+          <p class="faq-a">継続プログラムの料金は、期間とセッション頻度によって変わります。体験セッションを受けていただいた上で、あなたに合うプランを一緒に検討します。体験セッションの料金については、お申し込みフォームでご確認ください。</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false" data-faq="faq-9">
+          <span class="faq-q-label"><span class="faq-q-num">Q.09</span>オンラインのみですか。対面はありますか。</span>
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-answer" id="faq-9">
+          <p class="faq-a">基本的にはオンライン(Zoom等)で実施します。継続的に、無理なく深い対話を重ねていただくためです。特別なご希望がある場合は、ご相談ください。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== クロージング ======== -->
+<section class="closing">
+  <div class="narrow reveal">
+    <div class="section-eyebrow" data-num="12">最後に</div>
+
+    <div class="closing-stack">
+      <p>あなたは、長年、人のために走ってきました。</p>
+      <p>クライアントのために、スタッフのために、家族のために。</p>
+      <p>誰かの正解を、出し続けてきました。</p>
+    </div>
+
+    <div class="closing-emphasis">
+      でも、<span class="lime">あなた自身の人生</span>は、<br>
+      誰が選ぶのでしょう。
+    </div>
+
+    <p>役割を果たすあなたは、もう十分、立派です。<br>
+    だからこそ、今こそ、役割の奥にいる「あなた自身」と、向き合う時間が必要です。</p>
+
+    <p>正解を出し続ける私から、自分の人生を選ぶ私へ。<br>
+    その変化は、一人では起こせません。でも、信頼できる伴走者がいれば、必ず起こせます。</p>
+
+    <div class="closing-emphasis">
+      まずは60分、<br>
+      <span class="lime">本音を、話してみませんか。</span>
+    </div>
+
+    <p style="text-align:center;margin-top:48px;">
+      <a href="#trial" style="display:inline-block;background:var(--lime);color:var(--ink);font-family:'Noto Sans JP',sans-serif;font-size:15px;font-weight:600;padding:20px 56px;text-decoration:none;letter-spacing:0.15em;border-radius:999px;transition:all 0.3s;">体験セッションを申し込む</a>
+    </p>
+  </div>
+</section>
+
+<!-- ======== FOOTER ======== -->
+<footer>
+  <div class="brand"><span class="brand-mark"></span>BizWaku</div>
+  <div>想い × 数字 × 行動</div>
+  <div style="margin-top:16px;font-size:11px;">© Executive Coaching for Professionals / 株式会社ビズワク</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('in-view');
+    }
+  });
+}, {threshold: 0.1, rootMargin: '0px 0px -60px 0px'});
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// FAQアコーディオン
+document.querySelectorAll('[data-faq]').forEach(trigger => {
+  trigger.addEventListener('click', () => {
+    const targetId = trigger.getAttribute('data-faq');
+    const target = document.getElementById(targetId);
+    if(!target) return;
+    const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+
+    if(isExpanded){
+      target.style.maxHeight = '0';
+      trigger.setAttribute('aria-expanded', 'false');
+    } else {
+      target.style.maxHeight = target.scrollHeight + 'px';
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+
+window.addEventListener('resize', () => {
+  document.querySelectorAll('[data-faq]').forEach(trigger => {
+    if(trigger.getAttribute('aria-expanded') === 'true'){
+      const target = document.getElementById(trigger.getAttribute('data-faq'));
+      if(target) target.style.maxHeight = target.scrollHeight + 'px';
+    }
+  });
+});
+</script>
+
+</body>
+</html>
